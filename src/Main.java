@@ -27,7 +27,8 @@ class SistemKepegawaian {
                 case 1 -> tambahPegawai();
                 case 2 -> tampilkanPegawai();
                 case 3 -> hitungTotalGaji();
-                case 4 -> System.out.println("Keluar dari program...");
+                case 4 -> cariPegawai();
+                case 5 -> System.out.println("Keluar dari program...");
                 default -> System.out.println("Pilihan tidak valid!");
             }
         } while (pilih != 4);
@@ -40,7 +41,8 @@ class SistemKepegawaian {
         System.out.println("1. Tambah Data Pegawai");
         System.out.println("2. Tampilkan Data Pegawai");
         System.out.println("3. Hitung Total Gaji");
-        System.out.println("4. Keluar");
+        System.out.println("4. Cari Pegawai");
+        System.out.println("5. Keluar");
         System.out.print("Pilih menu: ");
     }
     /**
@@ -68,6 +70,30 @@ class SistemKepegawaian {
             System.out.println((i + 1) + ". " + daftarPegawai.get(i));
         }
     }
+    private static void cariPegawai() {
+        if (daftarPegawai.isEmpty()) {
+            System.out.println("Belum ada data pegawai untuk dicari.");
+            return;
+        }
+
+        System.out.print("Masukkan nama pegawai yang ingin dicari: ");
+        String keyword = input.nextLine().toLowerCase();
+        boolean ditemukan = false;
+
+        System.out.println("\n--- Hasil Pencarian untuk '" + keyword + "' ---");
+        for (Pegawai pegawai : daftarPegawai) {
+            // Kita gunakan method getNama() yang ada di kelas Pegawai
+            if (pegawai.getNama().toLowerCase().contains(keyword)) {
+                System.out.println(pegawai); // toString() akan otomatis dipanggil
+                ditemukan = true;
+            }
+        }
+
+        if (!ditemukan) {
+            System.out.println("Pegawai dengan nama yang mengandung '" + keyword + "' tidak ditemukan.");
+        }
+    }
+
     /**
      * Menghitung dan menampilkan total gaji dari semua pegawai yang terdaftar.
      */
